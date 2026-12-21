@@ -1,0 +1,67 @@
+{
+  "build": {
+    "appId": "br.akane.launcher",
+    "productName": "Akane - A Última Chama de Hinokuni",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "config.json",
+      "core/**",
+      "renderer/**",
+      "assets/**",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "jogo",
+        "to": "jogo"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Akane-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Akane: A Última Chama de Hinokuni",
+      "uninstallDisplayName": "Akane: A Última Chama de Hinokuni",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "description": "Launcher com atualização automática — Akane: A Última Chama de Hinokuni",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "main": "main.js",
+  "name": "akane-launcher",
+  "scripts": {
+    "dist": "electron-builder --win nsis",
+    "start": "electron .",
+    "test": "node test/teste-atualizacao.js"
+  },
+  "version": "1.0.0",
+  "author": "Matheus"
+}
